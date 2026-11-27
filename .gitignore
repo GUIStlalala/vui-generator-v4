@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+data/
+*.sqlite3*
+*.db*
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+private/
+legacy_v21/
+测试证据/
