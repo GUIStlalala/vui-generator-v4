@@ -1,0 +1,405 @@
+{
+  "schema_version": "3.1.0",
+  "templates": [
+    {
+      "id": "REL_UP_01",
+      "name": "动作前置",
+      "pattern": "{{ACTION}}[一下|下|一点|点]{{LOCATION}}{{OBJECT}}{{ATTRIBUTE}}",
+      "operation": "REL_UP",
+      "parameter_type": "通用",
+      "scope": "通用",
+      "scope_value": "",
+      "required_slots": [],
+      "status": "已启用",
+      "source": "V3.0内置迁移",
+      "note": "原版模板，保留原有无位置/无属性兼容行为",
+      "optional_components": [
+        "LOCATION",
+        "ATTRIBUTE"
+      ],
+      "revision": 1,
+      "updated_at": "2026-11-27T04:06:18.947918+00:00",
+      "history": []
+    },
+    {
+      "id": "REL_UP_02",
+      "name": "把/将字句",
+      "pattern": "(把|将){{LOCATION}}{{OBJECT}}{{ATTRIBUTE}}{{ACTION}}[一点|点]",
+      "operation": "REL_UP",
+      "parameter_type": "通用",
+      "scope": "通用",
+      "scope_value": "",
+      "required_slots": [],
+      "status": "已启用",
+      "source": "V3.0内置迁移",
+      "note": "原版模板，保留原有无位置/无属性兼容行为",
+      "optional_components": [
+        "LOCATION",
+        "ATTRIBUTE"
+      ],
+      "revision": 1,
+      "updated_at": "2026-11-27T04:06:18.947918+00:00",
+      "history": []
+    },
+    {
+      "id": "REL_UP_03",
+      "name": "对象前置",
+      "pattern": "{{LOCATION}}{{OBJECT}}{{ATTRIBUTE}}{{ACTION}}[一点|点]",
+      "operation": "REL_UP",
+      "parameter_type": "通用",
+      "scope": "通用",
+      "scope_value": "",
+      "required_slots": [],
+      "status": "已启用",
+      "source": "V3.0内置迁移",
+      "note": "原版模板，保留原有无位置/无属性兼容行为",
+      "optional_components": [
+        "LOCATION",
+        "ATTRIBUTE"
+      ],
+      "revision": 1,
+      "updated_at": "2026-11-27T04:06:18.947918+00:00",
+      "history": []
+    },
+    {
+      "id": "REL_DOWN_01",
+      "name": "动作前置",
+      "pattern": "{{ACTION}}[一下|下|一点|点]{{LOCATION}}{{OBJECT}}{{ATTRIBUTE}}",
+      "operation": "REL_DOWN",
+      "parameter_type": "通用",
+      "scope": "通用",
+      "scope_value": "",
+      "required_slots": [],
+      "status": "已启用",
+      "source": "V3.0内置迁移",
+      "note": "原版模板，保留原有无位置/无属性兼容行为",
+      "optional_components": [
+        "LOCATION",
+        "ATTRIBUTE"
+      ],
+      "revision": 1,
+      "updated_at": "2026-11-27T04:06:18.947918+00:00",
+      "history": []
+    },
+    {
+      "id": "REL_DOWN_02",
+      "name": "把/将字句",
+      "pattern": "(把|将){{LOCATION}}{{OBJECT}}{{ATTRIBUTE}}{{ACTION}}[一点|点]",
+      "operation": "REL_DOWN",
+      "parameter_type": "通用",
+      "scope": "通用",
+      "scope_value": "",
+      "required_slots": [],
+      "status": "已启用",
+      "source": "V3.0内置迁移",
+      "note": "原版模板，保留原有无位置/无属性兼容行为",
+      "optional_components": [
+        "LOCATION",
+        "ATTRIBUTE"
+      ],
+      "revision": 1,
+      "updated_at": "2026-11-27T04:06:18.947918+00:00",
+      "history": []
+    },
+    {
+      "id": "REL_DOWN_03",
+      "name": "对象前置",
+      "pattern": "{{LOCATION}}{{OBJECT}}{{ATTRIBUTE}}{{ACTION}}[一点|点]",
+      "operation": "REL_DOWN",
+      "parameter_type": "通用",
+      "scope": "通用",
+      "scope_value": "",
+      "required_slots": [],
+      "status": "已启用",
+      "source": "V3.0内置迁移",
+      "note": "原版模板，保留原有无位置/无属性兼容行为",
+      "optional_components": [
+        "LOCATION",
+        "ATTRIBUTE"
+      ],
+      "revision": 1,
+      "updated_at": "2026-11-27T04:06:18.947918+00:00",
+      "history": []
+    },
+    {
+      "id": "ABS_SET_01",
+      "name": "把/将字句",
+      "pattern": "(把|将){{LOCATION}}{{OBJECT}}{{ATTRIBUTE}}{{ACTION}}{{VALUE}}",
+      "operation": "ABS_SET",
+      "parameter_type": "通用",
+      "scope": "通用",
+      "scope_value": "",
+      "required_slots": [],
+      "status": "已启用",
+      "source": "V3.0内置迁移",
+      "note": "原版模板，保留原有无位置/无属性兼容行为",
+      "optional_components": [
+        "LOCATION",
+        "ATTRIBUTE"
+      ],
+      "revision": 1,
+      "updated_at": "2026-11-27T04:06:18.947918+00:00",
+      "history": []
+    },
+    {
+      "id": "ABS_SET_02",
+      "name": "对象前置",
+      "pattern": "{{LOCATION}}{{OBJECT}}{{ATTRIBUTE}}{{ACTION}}{{VALUE}}",
+      "operation": "ABS_SET",
+      "parameter_type": "通用",
+      "scope": "通用",
+      "scope_value": "",
+      "required_slots": [],
+      "status": "已启用",
+      "source": "V3.0内置迁移",
+      "note": "原版模板，保留原有无位置/无属性兼容行为",
+      "optional_components": [
+        "LOCATION",
+        "ATTRIBUTE"
+      ],
+      "revision": 1,
+      "updated_at": "2026-11-27T04:06:18.947918+00:00",
+      "history": []
+    },
+    {
+      "id": "DELTA_UP_01",
+      "name": "把/将字句",
+      "pattern": "(把|将){{LOCATION}}{{OBJECT}}{{ATTRIBUTE}}{{ACTION}}{{DELTA}}",
+      "operation": "DELTA_UP",
+      "parameter_type": "通用",
+      "scope": "通用",
+      "scope_value": "",
+      "required_slots": [],
+      "status": "已启用",
+      "source": "V3.0内置迁移",
+      "note": "原版模板，保留原有无位置/无属性兼容行为",
+      "optional_components": [
+        "LOCATION",
+        "ATTRIBUTE"
+      ],
+      "revision": 1,
+      "updated_at": "2026-11-27T04:06:18.947918+00:00",
+      "history": []
+    },
+    {
+      "id": "DELTA_UP_02",
+      "name": "对象前置",
+      "pattern": "{{LOCATION}}{{OBJECT}}{{ATTRIBUTE}}{{ACTION}}{{DELTA}}",
+      "operation": "DELTA_UP",
+      "parameter_type": "通用",
+      "scope": "通用",
+      "scope_value": "",
+      "required_slots": [],
+      "status": "已启用",
+      "source": "V3.0内置迁移",
+      "note": "原版模板，保留原有无位置/无属性兼容行为",
+      "optional_components": [
+        "LOCATION",
+        "ATTRIBUTE"
+      ],
+      "revision": 1,
+      "updated_at": "2026-11-27T04:06:18.947918+00:00",
+      "history": []
+    },
+    {
+      "id": "DELTA_DOWN_01",
+      "name": "把/将字句",
+      "pattern": "(把|将){{LOCATION}}{{OBJECT}}{{ATTRIBUTE}}{{ACTION}}{{DELTA}}",
+      "operation": "DELTA_DOWN",
+      "parameter_type": "通用",
+      "scope": "通用",
+      "scope_value": "",
+      "required_slots": [],
+      "status": "已启用",
+      "source": "V3.0内置迁移",
+      "note": "原版模板，保留原有无位置/无属性兼容行为",
+      "optional_components": [
+        "LOCATION",
+        "ATTRIBUTE"
+      ],
+      "revision": 1,
+      "updated_at": "2026-11-27T04:06:18.947918+00:00",
+      "history": []
+    },
+    {
+      "id": "DELTA_DOWN_02",
+      "name": "对象前置",
+      "pattern": "{{LOCATION}}{{OBJECT}}{{ATTRIBUTE}}{{ACTION}}{{DELTA}}",
+      "operation": "DELTA_DOWN",
+      "parameter_type": "通用",
+      "scope": "通用",
+      "scope_value": "",
+      "required_slots": [],
+      "status": "已启用",
+      "source": "V3.0内置迁移",
+      "note": "原版模板，保留原有无位置/无属性兼容行为",
+      "optional_components": [
+        "LOCATION",
+        "ATTRIBUTE"
+      ],
+      "revision": 1,
+      "updated_at": "2026-11-27T04:06:18.947918+00:00",
+      "history": []
+    },
+    {
+      "id": "MAX_01",
+      "name": "把/将字句",
+      "pattern": "(把|将){{LOCATION}}{{OBJECT}}{{ATTRIBUTE}}{{ACTION}}",
+      "operation": "MAX",
+      "parameter_type": "通用",
+      "scope": "通用",
+      "scope_value": "",
+      "required_slots": [],
+      "status": "已启用",
+      "source": "V3.0内置迁移",
+      "note": "原版模板，保留原有无位置/无属性兼容行为",
+      "optional_components": [
+        "LOCATION",
+        "ATTRIBUTE"
+      ],
+      "revision": 1,
+      "updated_at": "2026-11-27T04:06:18.947918+00:00",
+      "history": []
+    },
+    {
+      "id": "MAX_02",
+      "name": "对象前置",
+      "pattern": "{{LOCATION}}{{OBJECT}}{{ATTRIBUTE}}{{ACTION}}",
+      "operation": "MAX",
+      "parameter_type": "通用",
+      "scope": "通用",
+      "scope_value": "",
+      "required_slots": [],
+      "status": "已启用",
+      "source": "V3.0内置迁移",
+      "note": "原版模板，保留原有无位置/无属性兼容行为",
+      "optional_components": [
+        "LOCATION",
+        "ATTRIBUTE"
+      ],
+      "revision": 1,
+      "updated_at": "2026-11-27T04:06:18.947918+00:00",
+      "history": []
+    },
+    {
+      "id": "MIN_01",
+      "name": "把/将字句",
+      "pattern": "(把|将){{LOCATION}}{{OBJECT}}{{ATTRIBUTE}}{{ACTION}}",
+      "operation": "MIN",
+      "parameter_type": "通用",
+      "scope": "通用",
+      "scope_value": "",
+      "required_slots": [],
+      "status": "已启用",
+      "source": "V3.0内置迁移",
+      "note": "原版模板，保留原有无位置/无属性兼容行为",
+      "optional_components": [
+        "LOCATION",
+        "ATTRIBUTE"
+      ],
+      "revision": 1,
+      "updated_at": "2026-11-27T04:06:18.947918+00:00",
+      "history": []
+    },
+    {
+      "id": "MIN_02",
+      "name": "对象前置",
+      "pattern": "{{LOCATION}}{{OBJECT}}{{ATTRIBUTE}}{{ACTION}}",
+      "operation": "MIN",
+      "parameter_type": "通用",
+      "scope": "通用",
+      "scope_value": "",
+      "required_slots": [],
+      "status": "已启用",
+      "source": "V3.0内置迁移",
+      "note": "原版模板，保留原有无位置/无属性兼容行为",
+      "optional_components": [
+        "LOCATION",
+        "ATTRIBUTE"
+      ],
+      "revision": 1,
+      "updated_at": "2026-11-27T04:06:18.947918+00:00",
+      "history": []
+    },
+    {
+      "id": "SWITCH_ON_01",
+      "name": "动作前置",
+      "pattern": "{{ACTION}}{{LOCATION}}{{OBJECT}}{{ATTRIBUTE}}",
+      "operation": "SWITCH_ON",
+      "parameter_type": "通用",
+      "scope": "通用",
+      "scope_value": "",
+      "required_slots": [],
+      "status": "已启用",
+      "source": "V3.0内置迁移",
+      "note": "原版模板，保留原有无位置/无属性兼容行为",
+      "optional_components": [
+        "LOCATION",
+        "ATTRIBUTE"
+      ],
+      "revision": 1,
+      "updated_at": "2026-11-27T04:06:18.947918+00:00",
+      "history": []
+    },
+    {
+      "id": "SWITCH_ON_02",
+      "name": "把/将字句",
+      "pattern": "(把|将){{LOCATION}}{{OBJECT}}{{ATTRIBUTE}}{{ACTION}}",
+      "operation": "SWITCH_ON",
+      "parameter_type": "通用",
+      "scope": "通用",
+      "scope_value": "",
+      "required_slots": [],
+      "status": "已启用",
+      "source": "V3.0内置迁移",
+      "note": "原版模板，保留原有无位置/无属性兼容行为",
+      "optional_components": [
+        "LOCATION",
+        "ATTRIBUTE"
+      ],
+      "revision": 1,
+      "updated_at": "2026-11-27T04:06:18.947918+00:00",
+      "history": []
+    },
+    {
+      "id": "SWITCH_OFF_01",
+      "name": "动作前置",
+      "pattern": "{{ACTION}}{{LOCATION}}{{OBJECT}}{{ATTRIBUTE}}",
+      "operation": "SWITCH_OFF",
+      "parameter_type": "通用",
+      "scope": "通用",
+      "scope_value": "",
+      "required_slots": [],
+      "status": "已启用",
+      "source": "V3.0内置迁移",
+      "note": "原版模板，保留原有无位置/无属性兼容行为",
+      "optional_components": [
+        "LOCATION",
+        "ATTRIBUTE"
+      ],
+      "revision": 1,
+      "updated_at": "2026-11-27T04:06:18.947918+00:00",
+      "history": []
+    },
+    {
+      "id": "SWITCH_OFF_02",
+      "name": "把/将字句",
+      "pattern": "(把|将){{LOCATION}}{{OBJECT}}{{ATTRIBUTE}}{{ACTION}}",
+      "operation": "SWITCH_OFF",
+      "parameter_type": "通用",
+      "scope": "通用",
+      "scope_value": "",
+      "required_slots": [],
+      "status": "已启用",
+      "source": "V3.0内置迁移",
+      "note": "原版模板，保留原有无位置/无属性兼容行为",
+      "optional_components": [
+        "LOCATION",
+        "ATTRIBUTE"
+      ],
+      "revision": 1,
+      "updated_at": "2026-11-27T04:06:18.947918+00:00",
+      "history": []
+    }
+  ]
+}

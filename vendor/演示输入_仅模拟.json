@@ -1,0 +1,47 @@
+[
+  {
+    "feature_name": "座椅加热挡位（模拟新增）",
+    "object_text": "座椅加热",
+    "attribute_text": "挡位",
+    "profile": "档位调节",
+    "with_location": true,
+    "location_slot": "<方位>",
+    "location_terms": "主驾,副驾,后排左侧,后排右侧",
+    "value_slot": "<档位>",
+    "value_terms": "一档,二档,三档",
+    "delta_slot": "<档位变化量>",
+    "delta_terms": "一档,两档",
+    "operations": ["REL_UP", "REL_DOWN", "ABS_SET"],
+    "assumption_note": "演示假设：座椅加热支持多个档位及主/副驾等分区，不表示任何真实车型功能或公司词表。"
+  },
+  {
+    "feature_name": "分区空调温度（模拟新增）",
+    "object_text": "空调",
+    "attribute_text": "温度",
+    "profile": "温度调节",
+    "with_location": true,
+    "location_slot": "<空调分区>",
+    "location_terms": "主驾,副驾,后排",
+    "value_slot": "<温度值>",
+    "value_terms": "20度,22度,24度",
+    "delta_slot": "<温差>",
+    "delta_terms": "1度,2度",
+    "operations": ["REL_UP", "REL_DOWN", "ABS_SET", "DELTA_UP", "DELTA_DOWN"],
+    "assumption_note": "演示假设：支持温度绝对设定及定量增减；槽位词表是模拟值，不是车型或讯飞规范。"
+  },
+  {
+    "feature_name": "车窗开关（模拟新增）",
+    "object_text": "车窗",
+    "attribute_text": "",
+    "profile": "通用开关",
+    "with_location": true,
+    "location_slot": "<车窗方位>",
+    "location_terms": "主驾,副驾,左后,右后",
+    "value_slot": "",
+    "value_terms": "",
+    "delta_slot": "",
+    "delta_terms": "",
+    "operations": ["SWITCH_ON", "SWITCH_OFF"],
+    "assumption_note": "演示假设：仅支持开闭控制，位置为模拟词表，不推断开度、比例或车端执行条件。"
+  }
+]

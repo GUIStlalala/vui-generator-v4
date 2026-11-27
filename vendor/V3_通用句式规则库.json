@@ -1,0 +1,57 @@
+{
+  "schema_version": "3.0.0",
+  "design_principle": "只根据操作能力、参数类型和位置条件选择通用骨架；不根据功能ID匹配，不存任何新增功能的完整句式。程序占位符{{...}}不会出现在输出中。",
+  "profiles": {
+    "档位调节": {"up": "调高|提高", "down": "调低|降低", "delta_up": "提高|增加", "delta_down": "降低|减少", "abs": "调到|设为|设置成", "max": "调到最高|调到最大", "min": "调到最低|调到最小", "switch_on": "打开|开启", "switch_off": "关闭|关掉"},
+    "温度调节": {"up": "调高|升高", "down": "调低|降低", "delta_up": "升高|增加", "delta_down": "降低|减少", "abs": "调到|设为|设置成", "max": "调到最高|调到最大", "min": "调到最低|调到最小", "switch_on": "打开|开启", "switch_off": "关闭|关掉"},
+    "音量/亮度调节": {"up": "调高|提高|增大", "down": "调低|降低|减小", "delta_up": "提高|增加", "delta_down": "降低|减少", "abs": "调到|设为|设置成", "max": "调到最大|调到最高", "min": "调到最小|调到最低", "switch_on": "打开|开启", "switch_off": "关闭|关掉"},
+    "通用开关": {"up": "调高", "down": "调低", "delta_up": "增加", "delta_down": "减少", "abs": "调到", "max": "调到最大", "min": "调到最小", "switch_on": "打开|开启", "switch_off": "关闭|关掉"}
+  },
+  "operation_requirements": {
+    "REL_UP": [], "REL_DOWN": [],
+    "ABS_SET": ["value_slot"],
+    "DELTA_UP": ["delta_slot"], "DELTA_DOWN": ["delta_slot"],
+    "MAX": [], "MIN": [], "SWITCH_ON": [], "SWITCH_OFF": []
+  },
+  "template_groups": [
+    {"operation": "REL_UP", "operation_name": "相对增大", "variants": [
+      {"id": "REL_UP_01", "name": "动作前置", "pattern": "{{ACTION}}[一下|下|一点|点]{{LOCATION}}{{OBJECT}}{{ATTRIBUTE}}"},
+      {"id": "REL_UP_02", "name": "把/将字句", "pattern": "(把|将){{LOCATION}}{{OBJECT}}{{ATTRIBUTE}}{{ACTION}}[一点|点]"},
+      {"id": "REL_UP_03", "name": "对象前置", "pattern": "{{LOCATION}}{{OBJECT}}{{ATTRIBUTE}}{{ACTION}}[一点|点]"}
+    ]},
+    {"operation": "REL_DOWN", "operation_name": "相对减小", "variants": [
+      {"id": "REL_DOWN_01", "name": "动作前置", "pattern": "{{ACTION}}[一下|下|一点|点]{{LOCATION}}{{OBJECT}}{{ATTRIBUTE}}"},
+      {"id": "REL_DOWN_02", "name": "把/将字句", "pattern": "(把|将){{LOCATION}}{{OBJECT}}{{ATTRIBUTE}}{{ACTION}}[一点|点]"},
+      {"id": "REL_DOWN_03", "name": "对象前置", "pattern": "{{LOCATION}}{{OBJECT}}{{ATTRIBUTE}}{{ACTION}}[一点|点]"}
+    ]},
+    {"operation": "ABS_SET", "operation_name": "绝对值设置", "variants": [
+      {"id": "ABS_SET_01", "name": "把/将字句", "pattern": "(把|将){{LOCATION}}{{OBJECT}}{{ATTRIBUTE}}{{ACTION}}{{VALUE}}"},
+      {"id": "ABS_SET_02", "name": "对象前置", "pattern": "{{LOCATION}}{{OBJECT}}{{ATTRIBUTE}}{{ACTION}}{{VALUE}}"}
+    ]},
+    {"operation": "DELTA_UP", "operation_name": "定量增大", "variants": [
+      {"id": "DELTA_UP_01", "name": "把/将字句", "pattern": "(把|将){{LOCATION}}{{OBJECT}}{{ATTRIBUTE}}{{ACTION}}{{DELTA}}"},
+      {"id": "DELTA_UP_02", "name": "对象前置", "pattern": "{{LOCATION}}{{OBJECT}}{{ATTRIBUTE}}{{ACTION}}{{DELTA}}"}
+    ]},
+    {"operation": "DELTA_DOWN", "operation_name": "定量减小", "variants": [
+      {"id": "DELTA_DOWN_01", "name": "把/将字句", "pattern": "(把|将){{LOCATION}}{{OBJECT}}{{ATTRIBUTE}}{{ACTION}}{{DELTA}}"},
+      {"id": "DELTA_DOWN_02", "name": "对象前置", "pattern": "{{LOCATION}}{{OBJECT}}{{ATTRIBUTE}}{{ACTION}}{{DELTA}}"}
+    ]},
+    {"operation": "MAX", "operation_name": "设置极大值", "variants": [
+      {"id": "MAX_01", "name": "把/将字句", "pattern": "(把|将){{LOCATION}}{{OBJECT}}{{ATTRIBUTE}}{{ACTION}}"},
+      {"id": "MAX_02", "name": "对象前置", "pattern": "{{LOCATION}}{{OBJECT}}{{ATTRIBUTE}}{{ACTION}}"}
+    ]},
+    {"operation": "MIN", "operation_name": "设置极小值", "variants": [
+      {"id": "MIN_01", "name": "把/将字句", "pattern": "(把|将){{LOCATION}}{{OBJECT}}{{ATTRIBUTE}}{{ACTION}}"},
+      {"id": "MIN_02", "name": "对象前置", "pattern": "{{LOCATION}}{{OBJECT}}{{ATTRIBUTE}}{{ACTION}}"}
+    ]},
+    {"operation": "SWITCH_ON", "operation_name": "开启功能", "variants": [
+      {"id": "SWITCH_ON_01", "name": "动作前置", "pattern": "{{ACTION}}{{LOCATION}}{{OBJECT}}{{ATTRIBUTE}}"},
+      {"id": "SWITCH_ON_02", "name": "把/将字句", "pattern": "(把|将){{LOCATION}}{{OBJECT}}{{ATTRIBUTE}}{{ACTION}}"}
+    ]},
+    {"operation": "SWITCH_OFF", "operation_name": "关闭功能", "variants": [
+      {"id": "SWITCH_OFF_01", "name": "动作前置", "pattern": "{{ACTION}}{{LOCATION}}{{OBJECT}}{{ATTRIBUTE}}"},
+      {"id": "SWITCH_OFF_02", "name": "把/将字句", "pattern": "(把|将){{LOCATION}}{{OBJECT}}{{ATTRIBUTE}}{{ACTION}}"}
+    ]}
+  ],
+  "notes": ["模板不含任何具体的座椅、空调、蓝牙音量功能名称。", "()为必选组合，[]可选，<>引用已登记槽位；{{...}}为程序内部变量，最终输出不应出现。", "生成是静态语法草稿，不进行车型能力、协议或NLU识别验证。"]
+}

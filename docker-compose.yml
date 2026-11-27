@@ -1,0 +1,15 @@
+services:
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:8501:8501"
+    environment:
+      VUI_ACCESS_CODE: ${VUI_ACCESS_CODE:?Set VUI_ACCESS_CODE first}
+      VUI_ENV: development
+      VUI_STORAGE: sqlite
+      VUI_DB_PATH: /var/data/vui.sqlite3
+    volumes:
+      - vui-data:/var/data
+    restart: unless-stopped
+volumes:
+  vui-data:
