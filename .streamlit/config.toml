@@ -8,7 +8,20 @@ enableCORS = true
 gatherUsageStats = false
 
 [theme]
-primaryColor = "#2455A4"
-backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F3F6FA"
-textColor = "#213346"
+base = "light"
+primaryColor = "#315DA8"
+backgroundColor = "#F5F6F8"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#20242C"
+borderColor = "#E5E7EB"
+dataframeBorderColor = "#E5E7EB"
+dataframeHeaderBackgroundColor = "#F1F3F7"
+codeBackgroundColor = "#F1F5FA"
+baseFontSize = 15
+baseRadius = "8px"
+buttonRadius = "8px"
+showWidgetBorder = true
+
+[theme.sidebar]
+backgroundColor = "#F0F2F5"
+secondaryBackgroundColor = "#FFFFFF"

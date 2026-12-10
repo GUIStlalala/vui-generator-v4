@@ -1,0 +1,316 @@
+{
+  "version": "2",
+  "operation_compatibility": {
+    "开关": [
+      "SWITCH_ON",
+      "SWITCH_OFF"
+    ]
+  },
+  "domains": [
+    {
+      "id": "temperature",
+      "label": "温度",
+      "objects": [
+        "空调温度",
+        "车内温度"
+      ],
+      "attributes": [
+        "温度",
+        "目标温度",
+        "设定温度"
+      ],
+      "parameters": [
+        "温度"
+      ],
+      "conflicts": [
+        "volume",
+        "brightness",
+        "gear",
+        "wind_speed",
+        "airflow"
+      ],
+      "units": [
+        "temperature",
+        "degree"
+      ],
+      "quantity_suffixes": [
+        "温度"
+      ]
+    },
+    {
+      "id": "volume",
+      "label": "音量",
+      "objects": [
+        "媒体音量",
+        "蓝牙音量",
+        "多媒体音量",
+        "音乐音量",
+        "音量"
+      ],
+      "attributes": [
+        "音量"
+      ],
+      "parameters": [
+        "数值",
+        "百分比",
+        "档位"
+      ],
+      "conflicts": [
+        "temperature",
+        "wind_speed",
+        "airflow",
+        "brightness"
+      ],
+      "units": [
+        "percent",
+        "decibel",
+        "gear"
+      ],
+      "quantity_suffixes": [
+        "音量"
+      ]
+    },
+    {
+      "id": "brightness",
+      "label": "亮度",
+      "objects": [
+        "屏幕亮度",
+        "灯光亮度",
+        "亮度"
+      ],
+      "attributes": [
+        "亮度"
+      ],
+      "parameters": [
+        "数值",
+        "百分比",
+        "档位"
+      ],
+      "conflicts": [
+        "temperature",
+        "wind_speed",
+        "airflow",
+        "volume"
+      ],
+      "units": [
+        "percent",
+        "gear"
+      ],
+      "quantity_suffixes": [
+        "亮度"
+      ]
+    },
+    {
+      "id": "gear",
+      "label": "挡位",
+      "objects": [
+        "座椅加热挡位",
+        "座椅加热档位"
+      ],
+      "attributes": [
+        "挡位",
+        "档位"
+      ],
+      "parameters": [
+        "档位"
+      ],
+      "conflicts": [
+        "temperature"
+      ],
+      "units": [
+        "gear"
+      ]
+    },
+    {
+      "id": "wind_speed",
+      "label": "风速",
+      "objects": [],
+      "attributes": [
+        "风速"
+      ],
+      "quantity_suffixes": [
+        "风速"
+      ],
+      "parameters": [
+        "数值",
+        "百分比",
+        "档位"
+      ],
+      "conflicts": [
+        "temperature",
+        "volume",
+        "brightness"
+      ],
+      "units": [
+        "percent",
+        "gear"
+      ]
+    },
+    {
+      "id": "airflow",
+      "label": "风量",
+      "objects": [],
+      "attributes": [
+        "风量"
+      ],
+      "quantity_suffixes": [
+        "风量"
+      ],
+      "parameters": [
+        "数值",
+        "百分比",
+        "档位"
+      ],
+      "conflicts": [
+        "temperature",
+        "volume",
+        "brightness"
+      ],
+      "units": [
+        "percent",
+        "gear"
+      ]
+    }
+  ],
+  "completeness": [
+    {
+      "objects": [
+        "空调",
+        "车内空调"
+      ],
+      "parameter": "温度",
+      "operations": [
+        "REL_UP",
+        "REL_DOWN"
+      ],
+      "required_domain": "temperature"
+    }
+  ],
+  "profile_parameters": {
+    "温度调节": [
+      "温度"
+    ],
+    "档位调节": [
+      "档位"
+    ],
+    "音量/亮度调节": [
+      "数值",
+      "百分比",
+      "档位"
+    ],
+    "通用开关": [
+      "开关"
+    ]
+  },
+  "units": [
+    {
+      "id": "temperature",
+      "suffixes": [
+        "℃",
+        "°C",
+        "摄氏度",
+        "℉",
+        "°F",
+        "华氏度"
+      ],
+      "parameters": [
+        "温度"
+      ]
+    },
+    {
+      "id": "degree",
+      "suffixes": [
+        "度"
+      ],
+      "parameters": [
+        "温度",
+        "数值"
+      ]
+    },
+    {
+      "id": "gear",
+      "suffixes": [
+        "档",
+        "挡"
+      ],
+      "parameters": [
+        "档位"
+      ]
+    },
+    {
+      "id": "percent",
+      "suffixes": [
+        "%",
+        "％"
+      ],
+      "prefixes": [
+        "百分之"
+      ],
+      "parameters": [
+        "百分比"
+      ]
+    },
+    {
+      "id": "decibel",
+      "suffixes": [
+        "dB",
+        "分贝"
+      ],
+      "parameters": [
+        "数值"
+      ]
+    }
+  ],
+  "slot_hints": {
+    "temperature": [
+      "温差",
+      "温度",
+      "温度值"
+    ],
+    "gear": [
+      "挡位",
+      "档位",
+      "档位变化量",
+      "挡位变化量"
+    ],
+    "percent": [
+      "百分比",
+      "比例"
+    ]
+  },
+  "duplicate_pairs": [
+    [
+      "空调温度",
+      "温度"
+    ],
+    [
+      "车内温度",
+      "温度"
+    ],
+    [
+      "媒体音量",
+      "音量"
+    ],
+    [
+      "蓝牙音量",
+      "音量"
+    ],
+    [
+      "屏幕亮度",
+      "亮度"
+    ],
+    [
+      "座椅加热挡位",
+      "挡位"
+    ],
+    [
+      "座椅加热档位",
+      "档位"
+    ],
+    [
+      "导航界面",
+      "界面"
+    ]
+  ],
+  "separate_conflicting_slot_lexicons": true
+}

@@ -95,7 +95,7 @@ def _check_slot_name(value, field_name):
     return value
 
 
-def feature_errors(feature, cfg):
+def feature_errors(feature, cfg, registered_slots=None):
     """不猜测真实车型能力；验证用户给出的配置足以驱动规则生成。"""
     errors = []
     name = str(feature.get("feature_name", "")).strip()
@@ -149,7 +149,7 @@ def feature_errors(feature, cfg):
             if any(c in term for c in "<>[](){}"):
                 errors.append(key+"中的候选词不得包含VUI结构符号："+term)
     # 检查控词与控制属性引用的槽位是否已登记
-    given = set()
+    given = set(registered_slots or {})
     if feature.get("with_location", False):
         given.add(str(feature.get("location_slot", "")).strip())
     if any(op in ("ABS_SET",) for op in ops):
@@ -160,6 +160,10 @@ def feature_errors(feature, cfg):
         val = str(feature.get(key, "")).strip()
         if re.fullmatch(r"<[^<>]+>", val) and val not in given:
             errors.append("对象/属性使用了未登记槽位："+val+"；请改为文字或填写词表")
+    for op in ops:
+        raw=str(verbs.get(VERB_KEYS.get(op,''),''))
+        unknown=set(SLOT.findall(raw))-given
+        if unknown:errors.append('操作动作词使用了未登记槽位：'+'、'.join(sorted(unknown)))
     return list(dict.fromkeys(errors))
 
 
@@ -202,9 +206,9 @@ def feature_fingerprint(feature):
     return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:10].upper()
 
 
-def generate_feature(feature, cfg=None):
+def generate_feature(feature, cfg=None, registered_slots=None):
     cfg = cfg or load_rules()
-    errors = feature_errors(feature, cfg)
+    errors = feature_errors(feature, cfg, registered_slots)
     if errors:
         return {"feature_name":feature.get("feature_name", ""), "results":[], "errors":errors, "summary": {"generated":0, "operation_count":0}}
     f = copy.deepcopy(feature)
@@ -215,7 +219,7 @@ def generate_feature(feature, cfg=None):
     loc_exp = _check_slot_name(f["location_slot"], "方位槽位") if f.get("with_location") else ""
     val_exp = _check_slot_name(f["value_slot"], "数值槽位") if f.get("value_slot") else ""
     delta_exp = _check_slot_name(f["delta_slot"], "变化量槽位") if f.get("delta_slot") else ""
-    registered = {}
+    registered = copy.deepcopy(registered_slots or {})
     if loc_exp:
         registered[loc_exp] = parse_terms(f["location_terms"])
     if val_exp:

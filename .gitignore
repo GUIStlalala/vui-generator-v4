@@ -11,3 +11,11 @@ data/
 private/
 legacy_v21/
 测试证据/
+
+# Local preview credentials, including temporary atomic-write files
+.local-preview.json*
+
+# Local screenshots, test captures and temporary development files
+output/
+tmp/
+docs/baselines/

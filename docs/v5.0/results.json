@@ -1,0 +1,66 @@
+{
+  "time": "2026-12-10T17:14:23.326445",
+  "python": "3.12.16 (main, Oct 26 2026, 14:10:56) [MSC v.1944 64 bit (AMD64)]",
+  "packages": {
+    "streamlit": "1.67.0",
+    "pandas": "3.1.2",
+    "openpyxl": "3.1.5",
+    "psycopg": "3.3.9",
+    "jinja2": "3.1.6"
+  },
+  "tests": 121,
+  "passed": 116,
+  "failures": [],
+  "errors": [],
+  "skipped": [
+    [
+      "test_connection_seed_idempotent_and_desktop_parity (test_neon_live.NeonLive.test_connection_seed_idempotent_and_desktop_parity)",
+      "未配置专用数据库测试凭证及写入确认：真实Neon测试未执行"
+    ],
+    [
+      "test_excel_import_and_atomic_rollback (test_neon_live.NeonLive.test_excel_import_and_atomic_rollback)",
+      "未配置专用数据库测试凭证及写入确认：真实Neon测试未执行"
+    ],
+    [
+      "test_sqlite_transfer_preserves_records (test_neon_live.NeonLive.test_sqlite_transfer_preserves_records)",
+      "未配置专用数据库测试凭证及写入确认：真实Neon测试未执行"
+    ],
+    [
+      "test_template_lifecycle_and_restart_process_persistence (test_neon_live.NeonLive.test_template_lifecycle_and_restart_process_persistence)",
+      "未配置专用数据库测试凭证及写入确认：真实Neon测试未执行"
+    ],
+    [
+      "test_two_sessions_concurrent_writers_and_stale_edits (test_neon_live.NeonLive.test_two_sessions_concurrent_writers_and_stale_edits)",
+      "未配置专用数据库测试凭证及写入确认：真实Neon测试未执行"
+    ]
+  ],
+  "database_before": {
+    "integrity": "ok",
+    "schema": "4.2.0",
+    "counts": {
+      "meta": 1,
+      "templates": 20,
+      "features": 1,
+      "login_attempts": 0,
+      "access_events": 25,
+      "slots": 13,
+      "slot_versions": 20
+    },
+    "sha256": "ad6dd3d3c48d706d309d0ddd0105be8e9fd3dbb33cb4e85f09724a083f94e87c"
+  },
+  "database_after": {
+    "integrity": "ok",
+    "schema": "4.2.0",
+    "counts": {
+      "meta": 1,
+      "templates": 20,
+      "features": 1,
+      "login_attempts": 0,
+      "access_events": 25,
+      "slots": 13,
+      "slot_versions": 20
+    },
+    "sha256": "ad6dd3d3c48d706d309d0ddd0105be8e9fd3dbb33cb4e85f09724a083f94e87c"
+  },
+  "code_unchanged": true
+}

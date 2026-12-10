@@ -9,6 +9,7 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 import v30_engine as base
+from business_validation import validate_business
 from v30_engine import HERE, read_json, load_saved, delete_feature, export_results, legacy_regression
 
 STORE_PATH = HERE / 'V3.1_统一模板库.json'
@@ -45,11 +46,59 @@ def parameter_of(feature):
     return feature.get('parameter_type') or {'档位调节':'档位','温度调节':'温度',
         '音量/亮度调节':'数值','通用开关':'开关'}.get(feature.get('profile'),'数值')
 
-def feature_errors(feature, cfg):
-    errors = base.feature_errors(feature,cfg)
-    if parameter_of(feature) not in PARAMETERS[1:]:
-        errors.append('请选择具体的参数类型')
-    return errors
+def validate_feature(feature, cfg=None, templates=None, library=None, context=None):
+    cfg=cfg or load_rules()
+    if context is None and (feature.get('slot_bindings') or feature.get('custom_slots') or any(t.get('slot_bindings') for t in (templates or []))):
+        try:
+            from slot_resolver import resolve
+            context=resolve(dict(feature,parameter_type=parameter_of(feature)),templates or [],library)
+        except (ValueError,KeyError,TypeError) as exc:
+            from slot_resolver import reference_issue
+            return {'errors':[reference_issue(exc)],'warnings':[],'rules_version':'2'}
+    runtime=context['feature'] if context else feature
+    semantic=context['semantic'] if context else feature
+    registry=context['registry'] if context else None
+    actual_templates=context['templates'] if context and templates is not None else templates
+    errors=base.feature_errors(runtime,cfg,registry)
+    if parameter_of(runtime) not in PARAMETERS[1:]:errors.append('请选择具体的参数类型')
+    report={'errors':[dict(code='FORMAT_INVALID',fields=[],message=msg,suggestion='请按字段说明修正配置。')
+                      for msg in errors],'warnings':[],'rules_version':'2'}
+    if errors:return report
+    checked=dict(semantic,parameter_type=parameter_of(runtime))
+    report=validate_business(checked)
+    if report['errors'] or actual_templates is None:return report
+    applicable=[t for t in actual_templates if matches(t,runtime,registry)]
+    report=validate_business(checked,templates=applicable)
+    if context:
+        selected={t['id']:t for t in applicable}
+        for tid,case,semantic_template in context['semantic_cases']:
+            if tid not in selected:continue
+            part=validate_business(dict(case,parameter_type=parameter_of(runtime)),templates=[semantic_template])
+            for level in ('errors','warnings'):
+                for issue in part[level]:
+                    if issue not in report[level]:report[level].append(issue)
+        # Literal slot names in templates must not hide known quantity/unit conflicts.
+        # Reuse A rules; do not impose completeness/duplicate rules on an unknown role.
+        from business_validation import inspect_term, load_rules as business_rules
+        rules=business_rules()
+        for t in applicable:
+            for name in set(base.SLOT.findall(t['pattern'])):
+                words=context['registry'].get(name,[])
+                quantity=validate_business(dict(checked,object_text='('+'|'.join(words)+')',attribute_text=''))
+                for issue in quantity['errors']:
+                    if issue['code']=='A03_PARAMETER_CONFLICT' and issue not in report['errors']:
+                        report['errors'].append(issue)
+                numerical=[word for word in words if inspect_term(word,rules)[0] is not None]
+                if numerical:
+                    part=validate_business(dict(checked,operations=['ABS_SET'],value_slot=name,value_terms=numerical))
+                    for issue in part['errors']:
+                        if issue['code'] in ('A04_UNIT_CONFLICT','A03_DOMAIN_UNIT_CONFLICT','A04_GEAR_FRACTION') and issue not in report['errors']:
+                            report['errors'].append(issue)
+    return report
+
+def feature_errors(feature, cfg, templates=None, library=None):
+    return [issue['message']+' '+issue['suggestion']
+            for issue in validate_feature(feature,cfg,templates,library)['errors']]
 
 def template_errors(t):
     errors=[]
@@ -63,6 +112,15 @@ def template_errors(t):
         errors.append('非通用模板必须填写范围值')
     if t.get('scope')=='通用' and t.get('scope_value','').strip():
         errors.append('通用模板的范围值应留空')
+    bindings=t.get('slot_bindings',[])
+    if not isinstance(bindings,list):errors.append('槽位引用必须是列表');bindings=[]
+    from slot_resolver import COMPONENT_FIELDS, TEXT_FIELDS, VERBS
+    for b in bindings:
+        if not isinstance(b,dict) or b.get('role') not in {*COMPONENT_FIELDS,*TEXT_FIELDS,'TEXT',*('ACTION:'+op for op in VERBS)}:
+            errors.append('槽位引用位置不合法');continue
+        if not isinstance(b.get('slot_id'),str) or not isinstance(b.get('revision'),int) or b.get('revision',0)<1:
+            errors.append('槽位引用必须包含资源ID及固定版本')
+        if b.get('mode')!='all':errors.append('模板引用使用完整资源，取值限制在功能配置中设置')
     pattern=t.get('pattern','')
     if len(pattern)>2000: errors.append('句式结构最多2000字')
     used=set(base.VAR.findall(pattern))
@@ -88,7 +146,8 @@ def template_errors(t):
 
 def signature(t):
     return (t['pattern'].strip(),t['operation'],t['parameter_type'],t['scope'],
-            t.get('scope_value','').strip(),tuple(sorted(terms(t.get('required_slots',[])))))
+            t.get('scope_value','').strip(),tuple(sorted(terms(t.get('required_slots',[])))),
+            json.dumps(t.get('slot_bindings',[]),sort_keys=True,ensure_ascii=False))
 
 class TemplateStore:
     """本地单实例模板库；每次操作重读文件，预览不写入，提交重新校验。"""
@@ -155,7 +214,7 @@ class TemplateStore:
         if expected_revision is not None and old['revision']!=expected_revision:
             raise ValueError('模板已变更，请重新打开编辑窗口')
         t=copy.deepcopy(old)
-        allowed={'name','pattern','operation','parameter_type','scope','scope_value','required_slots','note'}
+        allowed={'name','pattern','operation','parameter_type','scope','scope_value','required_slots','note','slot_bindings'}
         t.update({k:v for k,v in changes.items() if k in allowed})
         t['required_slots']=terms(t.get('required_slots',[]))
         errors=self.validate(t,items,tid)
@@ -175,7 +234,8 @@ class TemplateStore:
         t['status']=status;t['revision']+=1;t['updated_at']=now()
         self._write(items)
 
-def matches(t,f):
+def matches(t,f,registered_slots=None):
+    if t.get('_slot_inactive'):return False
     if t['status']!='已启用' or t['operation'] not in f.get('operations',[]): return False
     if t['parameter_type'] not in ('通用',parameter_of(f)): return False
     if t['scope']=='指定功能' and t['scope_value']!=f.get('feature_name'): return False
@@ -191,27 +251,53 @@ def matches(t,f):
     if 'ATTRIBUTE' in refs and 'ATTRIBUTE' not in t.get('optional_components',[]) and not f.get('attribute_text','').strip(): return False
     for s in required:
         if s in SLOT_COMPONENTS and s not in slots: return False
-        if s.startswith('<') and s not in slots.values(): return False
+        if s.startswith('<') and s not in slots.values() and s not in (registered_slots or {}): return False
     # 直接写入的槽位也必须有词表登记。
-    if not set(base.SLOT.findall(t['pattern'])).issubset(set(slots.values())): return False
+    if not set(base.SLOT.findall(t['pattern'])).issubset(set(slots.values()) | set(registered_slots or {})): return False
     return True
 
-def generate_feature(feature,cfg=None,store_path=None,store=None):
+def generate_feature(feature,cfg=None,store_path=None,store=None,library=None):
     cfg=copy.deepcopy(cfg or load_rules())
-    errors=feature_errors(feature,cfg)
-    if errors:
-        return {'feature_name':feature.get('feature_name',''),'results':[], 'errors':errors,'summary':{'generated':0,'operation_count':0}}
+    report=validate_feature(feature,cfg,library=library)
+    def blocked():
+        return {'feature_name':feature.get('feature_name',''),'results':[],
+                'errors':[i['message']+' '+i['suggestion'] for i in report['errors']],
+                'validation':report,'summary':{'generated':0,'operation_count':0,'template_ids':[]}}
+    if report['errors']:return blocked()
     store=store if store is not None else TemplateStore(store_path or STORE_PATH)
-    selected=[t for t in store.all() if matches(t,feature)]
+    templates=store.all()
+    context=None
+    if feature.get('slot_bindings') or feature.get('custom_slots') or any(t.get('slot_bindings') for t in templates):
+        from slot_resolver import resolve
+        try:context=resolve(dict(feature,parameter_type=parameter_of(feature)),templates,library)
+        except (ValueError,KeyError,TypeError) as exc:
+            from slot_resolver import reference_issue
+            report={'errors':[reference_issue(exc)],'warnings':[]}
+            return blocked()
+    report=validate_feature(feature,cfg,templates,library,context)
+    if report['errors']:return blocked()
+    runtime=context['feature'] if context else feature
+    registry=context['registry'] if context else None
+    templates=context['templates'] if context else templates
+    selected=[t for t in templates if matches(t,runtime,registry)]
     names={g['operation']:g['operation_name'] for g in cfg['template_groups']}
     cfg['template_groups']=[dict(operation=op,operation_name=names[op],variants=[dict(id=t['id'],name=t['name'],pattern=t['pattern']) for t in selected if t['operation']==op]) for op in names]
-    result=base.generate_feature(feature,cfg)
+    result=base.generate_feature(runtime,cfg,registry)
+    if report['warnings']:result['warnings']=report['warnings']
     result['summary']['matched_template_ids']=[t['id'] for t in selected]
     result['summary']['unmatched_operations']=[o for o in feature['operations'] if o not in {t['operation'] for t in selected}]
+    if context:
+        used={name for row in result['results'] for name in base.SLOT.findall(row['vui_sentence'])}
+        if used-set(context['manifest']) or any(row['status']!='STATIC_PASS' for row in result['results']):
+            report={'errors':[dict(message='最终句式存在未定义或冲突的槽位',suggestion='请检查实际引用词表。')],'warnings':[]}
+            return blocked()
+        result['slot_manifest']=[copy.deepcopy(context['manifest'][name]) for name in sorted(used)]
+        result['summary']['bound_slots']={name:registry[name] for name in sorted(used)}
+        for row in result['results']:row['slot_names']=sorted(set(base.SLOT.findall(row['vui_sentence'])))
     return result
 
 def save_feature(feature,path=None,cfg=None):
     cfg=cfg or load_rules()
-    errors=feature_errors(feature,cfg)
+    errors=feature_errors(feature,cfg,TemplateStore().all())
     if errors: raise ValueError('；'.join(errors))
     return base.save_feature(feature,path or base.USER_CONFIG_PATH,cfg)

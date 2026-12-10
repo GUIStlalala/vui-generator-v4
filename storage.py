@@ -37,7 +37,7 @@ class SQLiteStore(engine.TemplateStore):
             ''')
             c.execute('BEGIN IMMEDIATE')
             version=c.execute("SELECT value FROM meta WHERE key='schema_version'").fetchone()
-            if version and version[0] not in ('4.0.0','4.1.0'):raise ValueError('不支持的数据库版本，请先备份再迁移')
+            if version and version[0] not in ('4.0.0','4.1.0','4.2.0'):raise ValueError('不支持的数据库版本，请先备份再迁移')
             if not version:
                 seed=base.read_json(ROOT/'vendor/seed_templates.json')['templates']
                 for i,t in enumerate(seed):
@@ -46,6 +46,15 @@ class SQLiteStore(engine.TemplateStore):
                     c.execute('INSERT INTO templates VALUES(?,?,?,?)',(t['id'],i,json.dumps(t,ensure_ascii=False),t['revision']))
                 c.execute("INSERT INTO meta VALUES('schema_version','4.1.0')")
             elif version[0]=='4.0.0':c.execute("UPDATE meta SET value='4.1.0' WHERE key='schema_version'")
+
+    def slot_library(self):
+        # PostgreSQL uses a separate schema and is not migrated by local B-module work.
+        if hasattr(self,'url'):return None
+        with self.connect() as c:
+            row=c.execute("SELECT value FROM meta WHERE key='schema_version'").fetchone()
+        if not row or row[0]!='4.2.0':return None
+        from slot_library import SlotLibrary
+        return SlotLibrary(self.path)
 
     def connect(self):
         c=sqlite3.connect(self.path,timeout=20,isolation_level=None)
@@ -74,6 +83,21 @@ class SQLiteStore(engine.TemplateStore):
             try:return method(self,*args,**kwargs)
             finally:self._active.reset(token)
 
+    def validate(self,t,items=None,exclude=None):
+        errors=super().validate(t,items,exclude)
+        library=self.slot_library()
+        for b in t.get('slot_bindings',[]):
+            try:
+                if library is None:raise ValueError('当前库不支持通用槽位引用')
+                d=library.version(b['slot_id'],b['revision'])
+                if d['status']!='已启用':raise ValueError('模板引用的固定版本尚未启用')
+                token=b.get('token',d['name'])
+                if token not in t['pattern']:raise ValueError('绑定槽位未出现在模板中：'+token)
+                if b.get('role','').startswith('ACTION:') and b['role'][7:]!=t['operation']:
+                    raise ValueError('动作槽位引用与模板操作不一致')
+            except (ValueError,KeyError,TypeError) as exc:errors.append(str(exc))
+        return list(dict.fromkeys(errors))
+
     def add_many(self,templates):
         return self.mutate(engine.TemplateStore.add_many,templates)
 
@@ -86,6 +110,9 @@ class SQLiteStore(engine.TemplateStore):
             old=s.get(tid)
             if expected_revision is not None and old['revision']!=expected_revision:
                 raise ValueError('模板已由其他体验者修改，请刷新后重试')
+            if status=='已启用':
+                errors=s.validate(old,exclude=tid)
+                if errors:raise ValueError('；'.join(errors))
             return engine.TemplateStore.set_status(s,tid,status)
         return self.mutate(change)
 
@@ -94,7 +121,7 @@ class SQLiteStore(engine.TemplateStore):
             return [dict(json.loads(r[0]),_revision=r[1]) for r in c.execute('SELECT payload,revision FROM features ORDER BY rowid')]
 
     def save_feature(self,feature,expected_revision=None):
-        errors=engine.feature_errors(feature,engine.load_rules())
+        errors=engine.feature_errors(feature,engine.load_rules(),templates=self.all(),library=self.slot_library())
         if errors:raise ValueError('；'.join(errors))
         f=copy.deepcopy(feature);f.pop('_revision',None)
         fid=base.feature_fingerprint(f);f['feature_id']=fid

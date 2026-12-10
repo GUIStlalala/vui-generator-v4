@@ -5,6 +5,17 @@ import os
 import time
 from config import setting
 
+
+def local_preview_without_login():
+    """Only the loopback SQLite development launcher may opt out of the gate."""
+    if not (os.environ.get('VUI_LOCAL_NO_AUTH') == '1'
+            and os.environ.get('VUI_ENV') == 'development'
+            and os.environ.get('VUI_STORAGE') == 'sqlite'):
+        return False
+    import streamlit as st
+    return st.get_option('server.address') == '127.0.0.1'
+
+
 def configured_code():
     value=setting('VUI_ACCESS_CODE')
     if len(value)<12:raise ValueError('请在服务端设置至少12位的 VUI_ACCESS_CODE，当前未开放访问')

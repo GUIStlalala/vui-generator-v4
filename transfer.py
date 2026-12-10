@@ -5,6 +5,8 @@ from engine_bridge import engine
 def transfer(source,target):
     # 一致性读取源；源连接支持SQLite backup/schema兼容4.0。
     with source.connect() as c:
+        version=c.execute("SELECT value FROM meta WHERE key='schema_version'").fetchone()
+        if version and version[0]=='4.2.0':raise ValueError('本地B模块库包含槽位版本，当前转库命令不支持；未迁移或覆盖目标数据')
         c.execute('BEGIN')
         data={table:list(c.execute('SELECT * FROM '+table)) for table in ('templates','features','login_attempts','access_events')}
     for row in data['templates']:

@@ -1,0 +1,815 @@
+{
+  "version": 1,
+  "resources": [
+    {
+      "name": "<功能>",
+      "category": "特定业务类",
+      "status": "草稿",
+      "rows": [
+        {
+          "term": "功能",
+          "standard": "",
+          "source_cell": "R4"
+        },
+        {
+          "term": "开关",
+          "standard": "",
+          "source_cell": "R5"
+        },
+        {
+          "term": "设置",
+          "standard": "",
+          "source_cell": "R6"
+        },
+        {
+          "term": "选项",
+          "standard": "",
+          "source_cell": "R7"
+        },
+        {
+          "term": "模式",
+          "standard": "",
+          "source_cell": "R8"
+        },
+        {
+          "term": "控制项",
+          "standard": "",
+          "source_cell": "R9"
+        }
+      ],
+      "scope": "",
+      "description": "原表资源；业务适用范围由配置者确认。",
+      "source": {
+        "workbook": "产品验证与迭代记录.xlsx",
+        "sheet": "补充通用槽位表",
+        "range": "R4:R9",
+        "original_name": "<功能>"
+      }
+    },
+    {
+      "name": "<增大>",
+      "category": "动作类",
+      "status": "草稿",
+      "rows": [
+        {
+          "term": "增大",
+          "standard": "",
+          "source_cell": "T4"
+        },
+        {
+          "term": "变大",
+          "standard": "",
+          "source_cell": "T5"
+        },
+        {
+          "term": "变高",
+          "standard": "",
+          "source_cell": "T6"
+        },
+        {
+          "term": "加大",
+          "standard": "",
+          "source_cell": "T7"
+        },
+        {
+          "term": "加高",
+          "standard": "",
+          "source_cell": "T8"
+        },
+        {
+          "term": "上调",
+          "standard": "",
+          "source_cell": "T9"
+        },
+        {
+          "term": "升高",
+          "standard": "",
+          "source_cell": "T10"
+        },
+        {
+          "term": "调大",
+          "standard": "",
+          "source_cell": "T11"
+        },
+        {
+          "term": "调高",
+          "standard": "",
+          "source_cell": "T12"
+        },
+        {
+          "term": "提高",
+          "standard": "",
+          "source_cell": "T13"
+        },
+        {
+          "term": "提升",
+          "standard": "",
+          "source_cell": "T14"
+        },
+        {
+          "term": "增高",
+          "standard": "",
+          "source_cell": "T15"
+        },
+        {
+          "term": "增加",
+          "standard": "",
+          "source_cell": "T16"
+        }
+      ],
+      "scope": "",
+      "description": "原表资源；业务适用范围由配置者确认。",
+      "source": {
+        "workbook": "产品验证与迭代记录.xlsx",
+        "sheet": "补充通用槽位表",
+        "range": "T4:T16",
+        "original_name": "<增大>"
+      }
+    },
+    {
+      "name": "<减小>",
+      "category": "动作类",
+      "status": "草稿",
+      "rows": [
+        {
+          "term": "减小",
+          "standard": "",
+          "source_cell": "V4"
+        },
+        {
+          "term": "变低",
+          "standard": "",
+          "source_cell": "V5"
+        },
+        {
+          "term": "变小",
+          "standard": "",
+          "source_cell": "V6"
+        },
+        {
+          "term": "降低",
+          "standard": "",
+          "source_cell": "V7"
+        },
+        {
+          "term": "减低",
+          "standard": "",
+          "source_cell": "V8"
+        },
+        {
+          "term": "减弱",
+          "standard": "",
+          "source_cell": "V9"
+        },
+        {
+          "term": "减少",
+          "standard": "",
+          "source_cell": "V10"
+        },
+        {
+          "term": "调低",
+          "standard": "",
+          "source_cell": "V11"
+        },
+        {
+          "term": "调弱",
+          "standard": "",
+          "source_cell": "V12"
+        },
+        {
+          "term": "调小",
+          "standard": "",
+          "source_cell": "V13"
+        },
+        {
+          "term": "下调",
+          "standard": "",
+          "source_cell": "V14"
+        }
+      ],
+      "scope": "",
+      "description": "原表资源；业务适用范围由配置者确认。",
+      "source": {
+        "workbook": "产品验证与迭代记录.xlsx",
+        "sheet": "补充通用槽位表",
+        "range": "V4:V14",
+        "original_name": "<减小>"
+      }
+    },
+    {
+      "name": "<series>",
+      "category": "数值类",
+      "status": "已启用",
+      "rows": [
+        {
+          "term": "十八",
+          "standard": "18",
+          "source_cell": "X4"
+        },
+        {
+          "term": "18",
+          "standard": "18",
+          "source_cell": "X5"
+        }
+      ],
+      "scope": "",
+      "description": "原表仅有十八、18→18；备注范围-100~1000，步进1；未据此扩展数值或车型范围。",
+      "source": {
+        "workbook": "产品验证与迭代记录.xlsx",
+        "sheet": "补充通用槽位表",
+        "range": "X4:Y5",
+        "original_name": "<series>"
+      }
+    },
+    {
+      "name": "<方位>",
+      "category": "方位类",
+      "status": "已启用",
+      "rows": [
+        {
+          "term": "主驾",
+          "standard": "主驾座椅",
+          "source_cell": "AB4"
+        },
+        {
+          "term": "主驾驶",
+          "standard": "主驾座椅",
+          "source_cell": "AB5"
+        },
+        {
+          "term": "前排左",
+          "standard": "主驾座椅",
+          "source_cell": "AB6"
+        },
+        {
+          "term": "第一排左边",
+          "standard": "主驾座椅",
+          "source_cell": "AB7"
+        },
+        {
+          "term": "司机",
+          "standard": "主驾座椅",
+          "source_cell": "AB8"
+        },
+        {
+          "term": "副驾",
+          "standard": "副驾座椅",
+          "source_cell": "AB9"
+        },
+        {
+          "term": "副驾驶",
+          "standard": "副驾座椅",
+          "source_cell": "AB10"
+        },
+        {
+          "term": "副座",
+          "standard": "副驾座椅",
+          "source_cell": "AB11"
+        },
+        {
+          "term": "前排右",
+          "standard": "副驾座椅",
+          "source_cell": "AB12"
+        },
+        {
+          "term": "第一排右边",
+          "standard": "副驾座椅",
+          "source_cell": "AB13"
+        },
+        {
+          "term": "左后",
+          "standard": "后排左座椅",
+          "source_cell": "AB14"
+        },
+        {
+          "term": "主驾后面",
+          "standard": "后排左座椅",
+          "source_cell": "AB15"
+        },
+        {
+          "term": "主驾驶后面",
+          "standard": "后排左座椅",
+          "source_cell": "AB16"
+        },
+        {
+          "term": "司机后面",
+          "standard": "后排左座椅",
+          "source_cell": "AB17"
+        },
+        {
+          "term": "二排左",
+          "standard": "后排左座椅",
+          "source_cell": "AB18"
+        },
+        {
+          "term": "右后",
+          "standard": "后排右座椅",
+          "source_cell": "AB19"
+        },
+        {
+          "term": "副驾后面",
+          "standard": "后排右座椅",
+          "source_cell": "AB20"
+        },
+        {
+          "term": "副驾驶后面",
+          "standard": "后排右座椅",
+          "source_cell": "AB21"
+        },
+        {
+          "term": "副座后面",
+          "standard": "后排右座椅",
+          "source_cell": "AB22"
+        },
+        {
+          "term": "二排右",
+          "standard": "后排右座椅",
+          "source_cell": "AB23"
+        },
+        {
+          "term": "前排",
+          "standard": "前排座椅",
+          "source_cell": "AB24"
+        },
+        {
+          "term": "第一排",
+          "standard": "前排座椅",
+          "source_cell": "AB25"
+        },
+        {
+          "term": "主副驾",
+          "standard": "前排座椅",
+          "source_cell": "AB26"
+        },
+        {
+          "term": "主驾副驾",
+          "standard": "前排座椅",
+          "source_cell": "AB27"
+        },
+        {
+          "term": "主驾和副驾",
+          "standard": "前排座椅",
+          "source_cell": "AB28"
+        },
+        {
+          "term": "司机和副驾",
+          "standard": "前排座椅",
+          "source_cell": "AB29"
+        },
+        {
+          "term": "后排",
+          "standard": "乘客座椅",
+          "source_cell": "AB30"
+        },
+        {
+          "term": "第二排",
+          "standard": "乘客座椅",
+          "source_cell": "AB31"
+        },
+        {
+          "term": "第三排",
+          "standard": "第三排座椅",
+          "source_cell": "AB32"
+        }
+      ],
+      "scope": "",
+      "description": "原表资源；业务适用范围由配置者确认。",
+      "source": {
+        "workbook": "产品验证与迭代记录.xlsx",
+        "sheet": "补充通用槽位表",
+        "range": "AB4:AC32",
+        "original_name": "<方位>"
+      }
+    },
+    {
+      "name": "<设置>",
+      "category": "特定业务类",
+      "status": "草稿",
+      "rows": [
+        {
+          "term": "设置",
+          "standard": "",
+          "source_cell": "L21"
+        },
+        {
+          "term": "选项",
+          "standard": "",
+          "source_cell": "L22"
+        },
+        {
+          "term": "设置项",
+          "standard": "",
+          "source_cell": "L23"
+        },
+        {
+          "term": "调节",
+          "standard": "",
+          "source_cell": "L24"
+        }
+      ],
+      "scope": "",
+      "description": "原表资源；业务适用范围由配置者确认。",
+      "source": {
+        "workbook": "产品验证与迭代记录.xlsx",
+        "sheet": "补充通用槽位表",
+        "range": "L21:L24",
+        "original_name": "<设置>"
+      }
+    },
+    {
+      "name": "<调>",
+      "category": "动作类",
+      "status": "草稿",
+      "rows": [
+        {
+          "term": "设置",
+          "standard": "",
+          "source_cell": "N21"
+        },
+        {
+          "term": "设",
+          "standard": "",
+          "source_cell": "N22"
+        },
+        {
+          "term": "调整",
+          "standard": "",
+          "source_cell": "N23"
+        },
+        {
+          "term": "调",
+          "standard": "",
+          "source_cell": "N24"
+        },
+        {
+          "term": "配置",
+          "standard": "",
+          "source_cell": "N25"
+        },
+        {
+          "term": "设定",
+          "standard": "",
+          "source_cell": "N26"
+        }
+      ],
+      "scope": "",
+      "description": "原表资源；业务适用范围由配置者确认。",
+      "source": {
+        "workbook": "产品验证与迭代记录.xlsx",
+        "sheet": "补充通用槽位表",
+        "range": "N21:N26",
+        "original_name": "<调>"
+      }
+    },
+    {
+      "name": "<打开1>",
+      "category": "动作类",
+      "status": "草稿",
+      "rows": [
+        {
+          "term": "打开",
+          "standard": "",
+          "source_cell": "P21"
+        },
+        {
+          "term": "开",
+          "standard": "",
+          "source_cell": "P22"
+        },
+        {
+          "term": "开开",
+          "standard": "",
+          "source_cell": "P23"
+        },
+        {
+          "term": "开启",
+          "standard": "",
+          "source_cell": "P24"
+        },
+        {
+          "term": "启动",
+          "standard": "",
+          "source_cell": "P25"
+        },
+        {
+          "term": "进入",
+          "standard": "",
+          "source_cell": "P26"
+        },
+        {
+          "term": "激活",
+          "standard": "",
+          "source_cell": "P27"
+        },
+        {
+          "term": "点开",
+          "standard": "",
+          "source_cell": "P28"
+        }
+      ],
+      "scope": "",
+      "description": "原表资源；业务适用范围由配置者确认。",
+      "source": {
+        "workbook": "产品验证与迭代记录.xlsx",
+        "sheet": "补充通用槽位表",
+        "range": "P21:P28",
+        "original_name": "<打开1>"
+      }
+    },
+    {
+      "name": "<关闭_模式>",
+      "category": "动作类",
+      "status": "草稿",
+      "rows": [
+        {
+          "term": "关闭",
+          "standard": "",
+          "source_cell": "R21"
+        },
+        {
+          "term": "关",
+          "standard": "",
+          "source_cell": "R22"
+        },
+        {
+          "term": "关掉",
+          "standard": "",
+          "source_cell": "R23"
+        },
+        {
+          "term": "关上",
+          "standard": "",
+          "source_cell": "R24"
+        },
+        {
+          "term": "退出",
+          "standard": "",
+          "source_cell": "R25"
+        },
+        {
+          "term": "退掉",
+          "standard": "",
+          "source_cell": "R26"
+        },
+        {
+          "term": "熄灭",
+          "standard": "",
+          "source_cell": "R27"
+        },
+        {
+          "term": "取消",
+          "standard": "",
+          "source_cell": "R28"
+        }
+      ],
+      "scope": "",
+      "description": "原表资源；业务适用范围由配置者确认。",
+      "source": {
+        "workbook": "产品验证与迭代记录.xlsx",
+        "sheet": "补充通用槽位表",
+        "range": "R21:R28",
+        "original_name": "<关闭>"
+      }
+    },
+    {
+      "name": "<自动亮度>",
+      "category": "特定业务类",
+      "status": "草稿",
+      "rows": [
+        {
+          "term": "自动亮度",
+          "standard": "",
+          "source_cell": "T21"
+        },
+        {
+          "term": "亮度自动",
+          "standard": "",
+          "source_cell": "T22"
+        },
+        {
+          "term": "亮度自动调节",
+          "standard": "",
+          "source_cell": "T23"
+        },
+        {
+          "term": "亮度自适应",
+          "standard": "",
+          "source_cell": "T24"
+        },
+        {
+          "term": "两图自适应调节",
+          "standard": "",
+          "source_cell": "T25"
+        },
+        {
+          "term": "自动亮度调节",
+          "standard": "",
+          "source_cell": "T26"
+        },
+        {
+          "term": "自动调节亮度",
+          "standard": "",
+          "source_cell": "T27"
+        },
+        {
+          "term": "自适应亮度",
+          "standard": "",
+          "source_cell": "T28"
+        },
+        {
+          "term": "自适应亮度调节",
+          "standard": "",
+          "source_cell": "T29"
+        },
+        {
+          "term": "自适应调节亮度",
+          "standard": "",
+          "source_cell": "T30"
+        }
+      ],
+      "scope": "",
+      "description": "保留原词，包括“两图自适应调节”，待业务复核。",
+      "source": {
+        "workbook": "产品验证与迭代记录.xlsx",
+        "sheet": "补充通用槽位表",
+        "range": "T21:T30",
+        "original_name": "<自动亮度>"
+      }
+    },
+    {
+      "name": "<打开2>",
+      "category": "动作类",
+      "status": "草稿",
+      "rows": [
+        {
+          "term": "打开",
+          "standard": "",
+          "source_cell": "L35"
+        },
+        {
+          "term": "开",
+          "standard": "",
+          "source_cell": "L36"
+        },
+        {
+          "term": "开开",
+          "standard": "",
+          "source_cell": "L37"
+        },
+        {
+          "term": "开启",
+          "standard": "",
+          "source_cell": "L38"
+        },
+        {
+          "term": "启动",
+          "standard": "",
+          "source_cell": "L39"
+        },
+        {
+          "term": "点开",
+          "standard": "",
+          "source_cell": "L40"
+        },
+        {
+          "term": "激活",
+          "standard": "",
+          "source_cell": "L41"
+        },
+        {
+          "term": "拉起",
+          "standard": "",
+          "source_cell": "L42"
+        },
+        {
+          "term": "进入",
+          "standard": "",
+          "source_cell": "L43"
+        },
+        {
+          "term": "弹出",
+          "standard": "",
+          "source_cell": "L44"
+        }
+      ],
+      "scope": "",
+      "description": "原表资源；业务适用范围由配置者确认。",
+      "source": {
+        "workbook": "产品验证与迭代记录.xlsx",
+        "sheet": "补充通用槽位表",
+        "range": "L35:L44",
+        "original_name": "<打开2>"
+      }
+    },
+    {
+      "name": "<关闭_页面>",
+      "category": "动作类",
+      "status": "草稿",
+      "rows": [
+        {
+          "term": "关闭",
+          "standard": "",
+          "source_cell": "N35"
+        },
+        {
+          "term": "关",
+          "standard": "",
+          "source_cell": "N36"
+        },
+        {
+          "term": "关掉",
+          "standard": "",
+          "source_cell": "N37"
+        },
+        {
+          "term": "关上",
+          "standard": "",
+          "source_cell": "N38"
+        },
+        {
+          "term": "退出",
+          "standard": "",
+          "source_cell": "N39"
+        },
+        {
+          "term": "退掉",
+          "standard": "",
+          "source_cell": "N40"
+        },
+        {
+          "term": "取消",
+          "standard": "",
+          "source_cell": "N41"
+        },
+        {
+          "term": "关停",
+          "standard": "",
+          "source_cell": "N42"
+        },
+        {
+          "term": "熄掉",
+          "standard": "",
+          "source_cell": "N43"
+        },
+        {
+          "term": "熄了",
+          "standard": "",
+          "source_cell": "N44"
+        }
+      ],
+      "scope": "",
+      "description": "原表资源；业务适用范围由配置者确认。",
+      "source": {
+        "workbook": "产品验证与迭代记录.xlsx",
+        "sheet": "补充通用槽位表",
+        "range": "N35:N44",
+        "original_name": "<关闭>"
+      }
+    },
+    {
+      "name": "<界面>",
+      "category": "界面类",
+      "status": "草稿",
+      "rows": [
+        {
+          "term": "页面",
+          "standard": "",
+          "source_cell": "P35"
+        },
+        {
+          "term": "界面",
+          "standard": "",
+          "source_cell": "P36"
+        },
+        {
+          "term": "窗口",
+          "standard": "",
+          "source_cell": "P37"
+        },
+        {
+          "term": "面板",
+          "standard": "",
+          "source_cell": "P38"
+        },
+        {
+          "term": "弹窗",
+          "standard": "",
+          "source_cell": "P39"
+        },
+        {
+          "term": "页",
+          "standard": "",
+          "source_cell": "P40"
+        }
+      ],
+      "scope": "",
+      "description": "原表资源；业务适用范围由配置者确认。",
+      "source": {
+        "workbook": "产品验证与迭代记录.xlsx",
+        "sheet": "补充通用槽位表",
+        "range": "P35:P40",
+        "original_name": "<界面>"
+      }
+    }
+  ]
+}
